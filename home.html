@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Art Film Website</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Helvetica, sans-serif;
+    background: black;
+    color: white;
+}
+
+/* INTRO SCREEN */
+#intro {
+    position: fixed;
+    inset: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+#intro video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* MAIN SITE */
+#main {
+    display: none;
+    text-align: center;
+    padding-top: 120px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO VIDEO -->
+<div id="intro">
+    <video autoplay muted playsinline id="introVideo">
+        <source src="intro.mp4" type="video/mp4">
+    </video>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="main">
+    <h1>Driftwood Cosmologies</h1>
+    <p>Welcome to my cinematic universe.</p>
+</div>
+
+<script>
+const intro = document.getElementById("intro");
+const main = document.getElementById("main");
+const video = document.getElementById("introVideo");
+
+if (sessionStorage.getItem("seenIntro")) {
+    intro.style.display = "none";
+    main.style.display = "block";
+}
+
+video.onended = () => {
+    intro.style.display = "none";
+    main.style.display = "block";
+    sessionStorage.setItem("seenIntro", true);
+};
+</script>
+
+</body>
+</html>
